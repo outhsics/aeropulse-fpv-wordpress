@@ -15,8 +15,8 @@ $shot_base = get_template_directory_uri() . '/assets/admin-shots/';
       <div>
         <span class="eyebrow" data-zh="面试官专属说明 · 真实 WordPress 7.1 独立建站案例" data-en="FOR INTERVIEWERS · REAL WORDPRESS 6.7 CASE STUDY">面试官专属说明 · 真实 WordPress 7.1 独立建站案例</span>
         <h1 style="margin:0 0 8px;font-size:2rem;" data-zh="AeroPulse FPV 智能硬件官网 — 建站架构与本人负责内容" data-en="AeroPulse FPV Website — Architecture & Responsibilities">AeroPulse FPV 智能硬件官网 — 建站架构与本人负责内容</h1>
-        <p data-zh="本项目由 Terre（9 年研发与独立站工程经验）独立完成从站点栏目规划、WordPress 环境搭建、自定义主题开发、插件配置、SEO 优化到静态化上线发布的全流程。" data-en="End-to-end WordPress build by Terre (9 yrs experience): IA planning, Docker WP setup, custom theme & CPT, Elementor/Yoast/CF7 stack, SEO, and deployment.">
-          本项目由 Terre（9 年研发与独立站工程经验）独立完成从站点栏目规划、WordPress 环境搭建、自定义主题开发、插件配置、SEO 优化到静态化上线发布的全流程。
+        <p data-zh="本项目由 ourship（9 年研发与独立站工程经验）独立完成从站点栏目规划、WordPress 环境搭建、自定义主题开发、插件配置、SEO 优化到静态化上线发布的全流程。" data-en="End-to-end WordPress build by ourship (9 yrs experience): IA planning, Docker WP setup, custom theme & CPT, Elementor/Yoast/CF7 stack, SEO, and deployment.">
+          本项目由 ourship（9 年研发与独立站工程经验）独立完成从站点栏目规划、WordPress 环境搭建、自定义主题开发、插件配置、SEO 优化到静态化上线发布的全流程。
         </p>
       </div>
     </div>

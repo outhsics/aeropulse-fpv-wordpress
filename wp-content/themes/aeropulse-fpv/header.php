@@ -7,7 +7,7 @@
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AeroPulse FPV 极脉创新 — 专注 FPV 穿越机整机、碳纤维机架、飞控电调图传与智能硬件出海官网（Terre WordPress 独立建站实操案例）。">
+  <meta name="description" content="AeroPulse FPV 极脉创新 — 专注 FPV 穿越机整机、碳纤维机架、飞控电调图传与智能硬件出海官网（ourship WordPress 独立建站实操案例）。">
   <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
