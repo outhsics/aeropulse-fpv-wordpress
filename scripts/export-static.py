@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Export live local WordPress (http://localhost:8088) to static Cloudflare Workers Assets."""
 import os
+import re
 import shutil
 import urllib.request
 from pathlib import Path
 
-BASE_URL = "http://localhost:8088"
-PROD_URL = "https://aeropulse-wp-demo.outhsics.workers.dev"
+BASE_URL = os.getenv("AEROPULSE_EXPORT_BASE_URL", "http://localhost:8088").rstrip("/")
+PROD_URL = "https://aeropulse.ourship.win"
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist-static"
 THEME_SRC = ROOT / "wp-content" / "themes" / "aeropulse-fpv"
@@ -42,8 +43,7 @@ def main():
         html = raw.replace(BASE_URL + "/wp-content/", "/wp-content/")
         html = html.replace(BASE_URL + "/wp-includes/", "/wp-includes/")
         html = html.replace(BASE_URL + "/wp-sitemap.xml", "/wp-sitemap.xml")
-        html = html.replace(f'href="{BASE_URL}/"', 'href="/"')
-        html = html.replace(f'href="{BASE_URL}/', 'href="/')
+        html = re.sub(r'(<a\b[^>]*?\bhref=")' + re.escape(BASE_URL) + "/", r'\1/', html)
         html = html.replace(BASE_URL, PROD_URL)
 
         out_dir = DIST if path == "/" else DIST / path.strip("/")
@@ -51,31 +51,25 @@ def main():
         (out_dir / "index.html").write_text(html, encoding="utf-8")
         print(f"Exported {path} -> {out_dir / 'index.html'} ({len(html)} bytes)")
 
-    # 2. Export XML sitemap (Yoast or WP core)
-    sitemap_xml = None
-    for sm_path in ["/sitemap_index.xml", "/wp-sitemap.xml"]:
-        try:
-            sm = fetch(sm_path).decode("utf-8", errors="replace")
-            if "<urlset" in sm or "<sitemapindex" in sm:
-                sitemap_xml = sm.replace(BASE_URL, PROD_URL)
-                break
-        except Exception:
-            pass
-
-    if not sitemap_xml:
-        urls = "\n".join(f"  <url><loc>{PROD_URL}{p}</loc></url>" for p in PAGES)
-        sitemap_xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
+    # 2. 站点地图只列已导出的前台页面，避免引用部署包中不存在的子地图。
+    urls = "\n".join(f"  <url><loc>{PROD_URL}{p}</loc></url>" for p in PAGES)
+    sitemap_xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
 
     (DIST / "wp-sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
     (DIST / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {PROD_URL}/wp-sitemap.xml\n", encoding="utf-8")
 
-    # 3. Copy theme static assets (CSS, JS, images, wp-admin screenshots)
+    # 3. 发布前台静态资源，后台截图只保留在源码工作区。
     theme_dest = DIST / "wp-content" / "themes" / "aeropulse-fpv"
     theme_dest.mkdir(parents=True, exist_ok=True)
     shutil.copy2(THEME_SRC / "style.css", theme_dest / "style.css")
     if (THEME_SRC / "assets").exists():
-        shutil.copytree(THEME_SRC / "assets", theme_dest / "assets", dirs_exist_ok=True)
+        shutil.copytree(
+            THEME_SRC / "assets",
+            theme_dest / "assets",
+            dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns("admin-shots"),
+        )
 
     print("Static export completed cleanly ->", DIST)
 

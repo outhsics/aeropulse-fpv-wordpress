@@ -9,14 +9,14 @@ $theme_img = get_template_directory_uri() . '/assets/images/';
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow" data-zh="WORDPRESS 7.1 独立建站实操案例 · 智能硬件 / FPV 出海官网" data-en="WORDPRESS 7.1 SHOWCASE · SMART HARDWARE & FPV BRAND SITE">WORDPRESS 7.1 独立建站实操案例 · 智能硬件 / FPV 出海官网</span>
+      <span class="eyebrow" data-zh="WordPress 建站案例 · FPV 产品演示" data-en="WordPress portfolio · FPV product demo">WordPress 建站案例 · FPV 产品演示</span>
       <h1 data-zh="极致稳定，为专业航拍与穿越飞行而生" data-en="Precision Engineered for Cinema & Freestyle FPV">极致稳定，为专业航拍与穿越飞行而生</h1>
-      <p class="hero-desc" data-zh="面向全球航拍团队、FPV 飞手与海外渠道商的智能硬件产品展示官网。完整覆盖品牌首页、产品分类筛选、参数详情页、固件支持中心与询盘表单，原生支持中英文切换与站内 SEO。" data-en="Official global showcase for FPV cinewhoops, freestyle quads, carbon frames, and flight electronics. Built on WordPress with CPT product catalog, Elementor readiness, bilingual toggle, and technical SEO.">
-        面向全球航拍团队、FPV 飞手与海外渠道商的智能硬件产品展示官网。完整覆盖品牌首页、产品分类筛选、参数详情页、固件支持中心与询盘表单，原生支持中英文切换与站内 SEO。
+      <p class="hero-desc" data-zh="用 FPV 硬件样品展示中英文产品目录、规格页、技术支持和询盘流程。产品参数和询盘均为演示。如需为真实站点获取 SEO 诊断报价，请看建站案例。" data-en="Explore a bilingual product catalog, specification pages, technical support, and a sample enquiry flow. Product details and enquiries are for demonstration. See the case study for an SEO audit quote for your own website.">
+        用 FPV 硬件样品展示中英文产品目录、规格页、技术支持和询盘流程。产品参数和询盘均为演示。如需为真实站点获取 SEO 诊断报价，请看建站案例。
       </p>
       <div class="hero-ctas">
         <a href="<?php echo esc_url(home_url('/products/')); ?>" class="btn btn-primary" data-zh="浏览全部产品线" data-en="Explore Products">浏览全部产品线</a>
-        <a href="<?php echo esc_url(home_url('/case-study/')); ?>" class="btn btn-outline" data-zh="查看 WP 后台与建站说明" data-en="View WP Admin Case Study">查看 WP 后台与建站说明</a>
+        <a href="<?php echo esc_url(home_url('/case-study/')); ?>" class="btn btn-outline" data-zh="查看 WordPress 建站案例" data-en="View the WordPress case study">查看 WordPress 建站案例</a>
       </div>
       <div class="hero-metrics">
         <div>
@@ -26,10 +26,6 @@ $theme_img = get_template_directory_uri() . '/assets/images/';
         <div>
           <div class="metric-val">&lt; 249g</div>
           <div class="metric-label" data-zh="轻量化 3K 碳纤机身" data-en="Sub-250g Carbon Class">轻量化 3K 碳纤机身</div>
-        </div>
-        <div>
-          <div class="metric-val">60+</div>
-          <div class="metric-label" data-zh="全球渠道与海外仓覆盖" data-en="Global Distributors">全球渠道与海外仓覆盖</div>
         </div>
       </div>
     </div>

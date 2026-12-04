@@ -3,7 +3,7 @@
  * Template Name: WP Case Study
  */
 get_header();
-$shot_base = get_template_directory_uri() . '/assets/admin-shots/';
+$seo_audit_url = 'https://terry-growth-lab.workspace-476160.chatgpt.site/services/wordpress-seo-audit?source=aeropulse-wp';
 ?>
 <section class="section">
   <div class="container">
@@ -42,24 +42,31 @@ $shot_base = get_template_directory_uri() . '/assets/admin-shots/';
       </div>
     </div>
 
+    <div id="seo-audit" class="info-card" style="margin-bottom:44px;">
+      <span class="eyebrow" data-zh="真实服务咨询" data-en="Service enquiries">真实服务咨询</span>
+      <h2 style="margin:0 0 10px;" data-zh="英文 WordPress 站点 SEO 诊断" data-en="SEO audit for your WordPress site">英文 WordPress 站点 SEO 诊断</h2>
+      <p style="margin:0 0 20px;" data-zh="AeroPulse 的 FPV 商品和询盘是演示。已有英文 WordPress 站点的团队，可以向 Terry Growth Lab 申请诊断报价，沟通搜索可见性、页面结构或询盘路径。" data-en="The FPV catalog and enquiry flow are a demonstration. Teams with an English-language WordPress site can ask Terry Growth Lab for a quote to review search visibility, page structure, or the enquiry path.">
+        AeroPulse 的 FPV 商品和询盘是演示。已有英文 WordPress 站点的团队，可以向 Terry Growth Lab 申请诊断报价，沟通搜索可见性、页面结构或询盘路径。
+      </p>
+      <a href="<?php echo esc_url($seo_audit_url); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-zh="申请 WordPress SEO 诊断" data-en="Request a WordPress SEO Audit">申请 WordPress SEO 诊断</a>
+    </div>
+
     <div class="section-head" style="margin-bottom:24px;">
       <div>
-        <h2 data-zh="真实 WordPress 后台实操截图（wp-admin）" data-en="Real WordPress Admin Screenshots (wp-admin)">真实 WordPress 后台实操截图（wp-admin）</h2>
-        <p data-zh="以下截图直接采自本项目的真实 WordPress 7.1 运行环境，源码与一键启动脚本已全部开源至 GitHub。" data-en="Captured directly from the live WordPress 7.1 Docker instance; full source and setup scripts are open-sourced on GitHub.">以下截图直接采自本项目的真实 WordPress 7.1 运行环境，源码与一键启动脚本已全部开源至 GitHub。</p>
+        <h2 data-zh="可检查的主题实现" data-en="Theme implementation">可检查的主题实现</h2>
+        <p data-zh="主题源码包含产品类型、页面模板和站内 SEO 实现。" data-en="The theme source contains the product type, page templates, and technical SEO implementation.">主题源码包含产品类型、页面模板和站内 SEO 实现。</p>
       </div>
-      <a href="https://github.com/outhsics/aeropulse-fpv-wordpress" target="_blank" rel="noreferrer" class="btn btn-primary" data-zh="查看 GitHub 完整源码" data-en="View GitHub Repo">查看 GitHub 完整源码</a>
+      <a href="https://github.com/outhsics/aeropulse-fpv-wordpress/tree/main/wp-content/themes/aeropulse-fpv" target="_blank" rel="noreferrer" class="btn btn-primary" data-zh="查看主题源码" data-en="View theme source">查看主题源码</a>
     </div>
 
     <div class="shot-grid">
       <div class="shot-card">
-        <img src="<?php echo esc_url($shot_base . 'wp-admin-products.png'); ?>" alt="WordPress 后台 FPV 产品库自定义文章类型管理界面">
         <div class="shot-caption">
           <h4 data-zh="WordPress 后台 · FPV 产品库（Custom Post Type）" data-en="WP Admin · FPV Product Catalog (CPT)">WordPress 后台 · FPV 产品库（Custom Post Type）</h4>
           <p data-zh="独立注册 fpv_product 产品文章类型与分类法，支持可视化批量编辑产品标题、分类、参数与发布状态。" data-en="Custom post type fpv_product with structured categories for effortless catalog management.">独立注册 fpv_product 产品文章类型与分类法，支持可视化批量编辑产品标题、分类、参数与发布状态。</p>
         </div>
       </div>
       <div class="shot-card">
-        <img src="<?php echo esc_url($shot_base . 'wp-admin-plugins.png'); ?>" alt="WordPress 后台已启用插件列表：Elementor、Yoast SEO、Contact Form 7">
         <div class="shot-caption">
           <h4 data-zh="WordPress 后台 · 核心插件栈（Elementor / Yoast SEO / CF7）" data-en="WP Admin · Active Plugins (Elementor / Yoast SEO / CF7)">WordPress 后台 · 核心插件栈（Elementor / Yoast SEO / CF7）</h4>
           <p data-zh="安装并启用 Elementor 页面编辑器、Yoast SEO 站内优化插件与 Contact Form 7 联系表单插件。" data-en="Installed and activated Elementor page builder, Yoast SEO, and Contact Form 7.">安装并启用 Elementor 页面编辑器、Yoast SEO 站内优化插件与 Contact Form 7 联系表单插件。</p>

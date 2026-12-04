@@ -75,7 +75,7 @@
       updateCatalog();
     }
 
-    // Inquiry form demo handler
+    // 演示回执只说明浏览器校验结果，正式报价使用 Growth Lab 的收件系统。
     const form = document.getElementById('ap-inquiry-form');
     const feedback = document.getElementById('ap-form-feedback');
     if (form && feedback) {
@@ -85,8 +85,8 @@
         feedback.style.display = 'block';
         feedback.textContent =
           lang === 'zh'
-            ? '询盘已提交成功！AeroPulse 深圳硬件团队将在 24 小时内通过邮件与您联系（WordPress 表单演示闭环）。'
-            : 'Inquiry submitted! Our Shenzhen FPV engineering team will respond within 24 hours.';
+            ? '演示完成。示例已通过浏览器校验，未发送或保存。'
+            : 'Demo complete. The sample passed browser validation. Nothing was sent or stored.';
         form.reset();
       });
     }
