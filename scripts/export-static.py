@@ -11,6 +11,7 @@ PROD_URL = "https://aeropulse.ourship.win"
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist-static"
 THEME_SRC = ROOT / "wp-content" / "themes" / "aeropulse-fpv"
+SEO_AUDIT_URL = "https://growth.ourship.win/services/wordpress-seo-audit?source=aeropulse-wp"
 
 PAGES = [
     "/",
@@ -39,6 +40,11 @@ def main():
     # 1. Export rendered WordPress HTML pages
     for path in PAGES:
         raw = fetch(path).decode("utf-8", errors="replace")
+        if path == "/case-study/" and SEO_AUDIT_URL not in raw:
+            raise RuntimeError(
+                "The rendered case study does not contain the current Growth Lab quote URL; "
+                "apply the theme update to WordPress before exporting."
+            )
         # Keep canonical / og:url / JSON-LD pointing to PROD_URL, and asset/nav links root-relative
         html = raw.replace(BASE_URL + "/wp-content/", "/wp-content/")
         html = html.replace(BASE_URL + "/wp-includes/", "/wp-includes/")

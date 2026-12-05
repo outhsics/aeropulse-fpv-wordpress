@@ -3,7 +3,7 @@
  * Template Name: WP Case Study
  */
 get_header();
-$seo_audit_url = 'https://terry-growth-lab.workspace-476160.chatgpt.site/services/wordpress-seo-audit?source=aeropulse-wp';
+$seo_audit_url = 'https://growth.ourship.win/services/wordpress-seo-audit?source=aeropulse-wp';
 ?>
 <section class="section">
   <div class="container">
